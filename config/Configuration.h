@@ -1514,7 +1514,7 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#define NOZZLE_TO_PROBE_OFFSET { -32, -40.5, -4.94 } // Från M503 på gamla builden (M851)
+#define NOZZLE_TO_PROBE_OFFSET { -49.5, 0, -4.94 } // X/Y uppmätt 2026-11-29 med Zero Y-bakplatta + Heartbreaker MK5. Z ska mätas om
 
 // Most probes should stay away from the edges of the bed, but
 // with NOZZLE_AS_PROBE this can be negative for a wider probing area.
@@ -1727,14 +1727,14 @@
 // @section geometry
 
 // The size of the printable area
-#define X_BED_SIZE 235
-#define Y_BED_SIZE 235
+#define X_BED_SIZE 218 // Uppmätt 2026-11-29: munstycket över glaset X 0..218
+#define Y_BED_SIZE 215 // Uppmätt 2026-11-29: munstycket över glaset Y 10..225 (gamla koordinater)
 
 // Travel limits (linear=mm, rotational=°) after homing, corresponding to endstop positions.
 #define X_MIN_POS 0
-#define Y_MIN_POS 0
+#define Y_MIN_POS -10 // Hemläget ligger 10 mm framför glaset, så Y 0 = glasets framkant
 #define Z_MIN_POS 0
-#define X_MAX_POS X_BED_SIZE
+#define X_MAX_POS 235 // Vagnen kommer längre än glaset; låter proben (49,5 mm till vänster) nå längre åt höger
 #define Y_MAX_POS Y_BED_SIZE
 #define Z_MAX_POS 250
 //#define I_MIN_POS 0
