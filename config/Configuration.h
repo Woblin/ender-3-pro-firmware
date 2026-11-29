@@ -1514,7 +1514,7 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#define NOZZLE_TO_PROBE_OFFSET { -49.5, 0, -4.94 } // X/Y uppmätt 2026-11-29 med Zero Y-bakplatta + Heartbreaker MK5. Z ska mätas om
+#define NOZZLE_TO_PROBE_OFFSET { -49.5, 0, -4.15 } // Uppmätt 2026-11-29 med Zero Y-bakplatta + Heartbreaker MK5 (X/Y märke på tejp, Z pappertest varm)
 
 // Most probes should stay away from the edges of the bed, but
 // with NOZZLE_AS_PROBE this can be negative for a wider probing area.

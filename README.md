@@ -93,7 +93,7 @@ Uppdatera när något kalibreras. Värdena ska även finnas i `config/`.
 | X/Y/Z-steg | 80 / 80 / 400 | | | |
 | Hotend PID (P/I/D) | 21.73 / 1.54 / 76.55 | 16.77 / 1.44 / 48.98 | 2026-11-17 | `M303 E0 S210 C8 U1`, 210 °C |
 | Bädd PID (P/I/D) | 10 / 0.023 / 305.4 | 206.06 / 35.29 / 802.28 | 2026-11-17 | `M303 E-1 S60 C8 U1`, 60 °C. PIDTEMPBED var av i gamla builden |
-| Z-offset (BLTouch) | 0 | -4.94 | 2026-11-16 | Från M503 på gamla builden (`M851 Z`) |
+| Z-offset (BLTouch) | 0 | -4.15 | 2026-11-29 | Pappertest varm (210/60) efter Zero Y-bakplatta. Tidigare -4.94 |
 | Probe-offset X/Y | -32 / -40.5 | | 2026-11-16 | Från gamla builden (2.1.2.4) |
 | Probe-offset X/Y | -32 / -40.5 | -49.5 / 0 | 2026-11-29 | Efter Zero Y-bakplatta + Heartbreaker MK5. Uppmätt med märke på tejp |
 | Bäddyta | 235 x 235 | 218 x 215, Y_MIN_POS -10 | 2026-11-29 | Munstycket över glaset X 0..218, Y 10..225 (gamla koordinater). Uppdatera Orcas bäddform till 218 x 215 |
