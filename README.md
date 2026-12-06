@@ -89,11 +89,11 @@ Uppdatera när något kalibreras. Värdena ska även finnas i `config/`.
 
 | Värde | Standard | Kalibrerat | Datum | Anteckning |
 |---|---|---|---|---|
-| E-steg (steps/mm) | 424.9 (Sprite) | 424.9 | 2026-11-16 | Samma som Creality-värdet, ej egen kalibrering. Gör 100 mm-test |
+| E-steg (steps/mm) | 424.9 (Sprite) | 424.9 | 2026-12-06 | Verifierat med 100 mm-test (`G1 E100 F100` vid 210 °C, 20 mm kvar av 120) |
 | X/Y/Z-steg | 80 / 80 / 400 | | | |
-| Hotend PID (P/I/D) | 21.73 / 1.54 / 76.55 | 14.71 / 1.16 / 46.77 | 2026-11-29 | `M303 E0 S220 C8 U1` med `M106 S128`, efter Heartbreaker MK5. Tidigare 16.77 / 1.44 / 48.98 |
+| Hotend PID (P/I/D) | 21.73 / 1.54 / 76.55 | 13.25 / 1.02 / 42.94 | 2026-12-05 | `M303 E0 S215 C8 U1` med `M106 S255`, efter byte till CHT-stålmunstycke. Tidigare 14.71 / 1.16 / 46.77 (mässing) |
 | Bädd PID (P/I/D) | 10 / 0.023 / 305.4 | 206.06 / 35.29 / 802.28 | 2026-11-17 | `M303 E-1 S60 C8 U1`, 60 °C. PIDTEMPBED var av i gamla builden |
-| Z-offset (BLTouch) | 0 | -4.15 | 2026-11-29 | Pappertest varm (210/60) efter Zero Y-bakplatta. Tidigare -4.94 |
+| Z-offset (BLTouch) | 0 | -4.05 | 2026-12-05 | CHT-stålmunstycke (ca 0,35 mm längre än mässing). Papper gav -3.95, men första lagret hängde inte ihop; -4.05 gav sammanhängande lager. Tidigare -4.15 (mässing) |
 | Probe-offset X/Y | -32 / -40.5 | | 2026-11-16 | Från gamla builden (2.1.2.4) |
 | Probe-offset X/Y | -32 / -40.5 | -49.5 / 0 | 2026-11-29 | Efter Zero Y-bakplatta + Heartbreaker MK5. Uppmätt med märke på tejp |
 | Bäddyta | 235 x 235 | 218 x 215, Y_MIN_POS -10 | 2026-11-29 | Munstycket över glaset X 0..218, Y 10..225 (gamla koordinater). Uppdatera Orcas bäddform till 218 x 215 |
@@ -113,6 +113,7 @@ Uppdatera när något kalibreras. Värdena ska även finnas i `config/`.
 - Stringing (PLA, 2026-11-19): temperaturtorn 230 till 190 °C gav renast resultat vid 210 °C och lägre, så **munstycke 210 °C** (första lagret och övriga). Retraktionstorn vid 210 °C: trådarna slutade vid ca 10 mm höjd (ca 0,9–1,0 mm retraktion), så **Retraction length 1,1 mm** med retraktionshastighet 45 mm/s, deretraktion 35 mm/s, Wipe av. Riktig modell: bara lite ludd kvar. Möjligt nästa steg: Wipe while retracting (2 mm)
 - Yttervägg: **100 mm/s** är verifierad ren (20 mm-kub, acceleration 2500, ca 8 mm³/s). Max volumetric speed: **12 mm³/s**
 - Flödestest (Orca, 2026-11-17): tornet föll vid ca 18 mm³/s, men 20 mm-kuber på 150 mm/s (ca 12 mm³/s) fick ändå underextruderade partier mitt på sidorna. Tornet och kuben säger alltså olika och orsaken är inte utredd. Tills vidare gäller 100 mm/s och tak 12. Möjligt nästa test: 230 °C på samma kub. För mer fart: större lagerhöjd i stället för högre hastighet
+- **CHT-stålmunstycke 0,4 (från 2026-12-05)**, filamentprofilen "Generic PLA @System - Calibrated", fliken Direct Drive SF (skrivarprofilen har inget SF/HF-val, så Orca använder alltid SF): munstycke **210 °C** (temperaturtorn 230–200), flow 0,98, **Max volumetric speed 20 mm³/s** (flödestestet var rent upp till ca 25 mm³/s vid 205 °C på 150 mm raksträckor), **pressure advance 0,07** (PA Line 0–0,1), **retraktion 0,8 mm** (retraktionstornet 0–2 mm gav inga trådar alls). Nozzle type: Hardened steel. Värdena ovan för 12 mm³/s och 1,1 mm gällde mässingsmunstycket
 - Bäddnät: bygg det **förvärmt** (`M104 S120`, `M140 S60`, `M109 S120`, `M190 S60`, `G28`, `G29`) och kontrollera att värdena ligger nära 0 innan `M500`. Två G29-körningar efter kall start gav +4,5 mm i hela nätet (orsak okänd). `G30` kräver `G28` före varje körning, annars "Z Probe Past Bed"
 
 ## Z-motorn vid inaktivitet

@@ -689,9 +689,9 @@
     #define DEFAULT_KI_LIST {   1.54,   1.54 }
     #define DEFAULT_KD_LIST {  76.55,  76.55 }
   #else
-    #define DEFAULT_KP  14.71
-    #define DEFAULT_KI   1.16
-    #define DEFAULT_KD  46.77
+    #define DEFAULT_KP  13.25
+    #define DEFAULT_KI   1.02
+    #define DEFAULT_KD  42.94
   #endif
 #else
   #define BANG_MAX 255    // Limit hotend current while in bang-bang mode; 255=full current
@@ -1514,7 +1514,7 @@
  *     |    [-]    |
  *     O-- FRONT --+
  */
-#define NOZZLE_TO_PROBE_OFFSET { -49.5, 0, -4.15 } // Uppmätt 2026-11-29 med Zero Y-bakplatta + Heartbreaker MK5 (X/Y märke på tejp, Z pappertest varm)
+#define NOZZLE_TO_PROBE_OFFSET { -49.5, 0, -4.05 } // X/Y uppmätt 2026-11-29 (Zero Y-bakplatta + Heartbreaker MK5). Z 2026-12-05 med CHT-stålmunstycke (första lager-test)
 
 // Most probes should stay away from the edges of the bed, but
 // with NOZZLE_AS_PROBE this can be negative for a wider probing area.
